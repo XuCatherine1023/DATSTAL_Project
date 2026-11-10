@@ -1,0 +1,15 @@
+LaSalle_Hall(LS) Br_ConnonHall
+LaSalle_Hall（LS) Don_Enrique_Teresa_YuchengcoHall(Y)
+LaSalle_Hall（LS) HenrySy_Sr_Hall
+Br_ConnonHall Don_Enrique_Teresa_YuchengcoHall(Y)
+Don_Enrique_Teresa_YuchengcoHall(Y) HenrySy_Sr_Hall
+HenrySy_Sr_Hall Saint_JosephHall(SJ)
+HenrySy_Sr_Hall VelascoHall(V)
+Saint_JosephHall(J) VelascoHall(V)
+Saint_JosephHall(J) MiguelHall(M)
+VelascoHall(V) MiguelHall(M)
+VelascoHall(V) GokongweiHall(G)
+MiguelHall(M) GokongweiHall(G)
+MiguelHall(M) Enrique_Razon_Sports_Center(ER)
+GokongweiHall(G) Br_AndrewGonzalezHall(A)
+Br_AndrewGonzalezHall(A) Enrique_Razon_Sports_Center(ER)
