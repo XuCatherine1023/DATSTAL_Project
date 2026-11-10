@@ -23,6 +23,14 @@ public class Main {
                 if (linearSearch(p2) == -1) places.add(p2);
             }
             fileSc.close();
+
+            campusGraph = new Graph(places.size());
+            for (int i = 0; i < edgesU.size(); i++) {
+                int u = linearSearch(edgesU.get(i));
+                int v = linearSearch(edgesV.get(i));
+                campusGraph.addEdge(u, v);
+            }
+            System.out.println("Map loaded successfully!");
         } catch (FileNotFoundException e) {
             System.out.println("File not found.");
         }
