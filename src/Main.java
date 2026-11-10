@@ -35,4 +35,17 @@ public class Main {
             System.out.println("File not found.");
         }
     }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        while (true) {
+            System.out.println("\n----- Where's the Map?: Your interactive pathfinder for lost Lasallians -----");
+            System.out.println("A. Load the map file");
+            System.out.println("B. Show all places in A-to-Z order");
+            System.out.println("C. Find a path between 2 places");
+            System.out.println("D. Quit");
+            System.out.println("-----------------------------------------------------------------------------");
+            System.out.print("Enter your choice: ");
+        }
+    }
 }
