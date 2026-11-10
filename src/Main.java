@@ -77,4 +77,12 @@ public class Main {
         System.out.println("\nPlaces (A-Z):");
         for (String s : arr) System.out.println(s);
     }
+    private static int linearSearch(String name) {
+        if (places == null) return -1;
+        for (int i = 0; i < places.size(); i++) {
+            if (places.get(i).equalsIgnoreCase(name)) return i;
+        }
+        return -1;
+    }
+
 }
