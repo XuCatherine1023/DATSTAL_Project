@@ -56,4 +56,14 @@ public class Main {
         }
         sc.close();
     }
+
+    private static void sortAndPrintPlaces() {
+        if (places == null || places.size() == 0) {
+            System.out.println("Load map first.");
+            return;
+        }
+
+        String[] arr = new String[places.size()];
+        for (int i = 0; i < places.size(); i++) arr[i] = places.get(i);
+    }
 }
