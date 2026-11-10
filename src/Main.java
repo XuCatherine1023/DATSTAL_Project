@@ -85,4 +85,16 @@ public class Main {
         return -1;
     }
 
+    private static void findPathMenu(Scanner sc) {
+        if (campusGraph == null) {
+            System.out.println("Please load the map first.");
+            return;
+        }
+        System.out.print("Start place: ");
+        String start = sc.nextLine();
+        System.out.print("Destination: ");
+        String end = sc.nextLine();
+        int s = linearSearch(start);
+        int e = linearSearch(end);
+
 }
