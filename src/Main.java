@@ -46,6 +46,14 @@ public class Main {
             System.out.println("D. Quit");
             System.out.println("-----------------------------------------------------------------------------");
             System.out.print("Enter your choice: ");
+            String choice = sc.nextLine();
+
+            if (choice.equals("A")) loadMap(sc);
+            else if (choice.equals("B")) sortAndPrintPlaces();
+            else if (choice.equals("C")) findPathMenu(sc);
+            else if (choice.equals("D")) break;
+            else System.out.println("Invalid choice!");
         }
+        sc.close();
     }
 }
