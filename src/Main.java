@@ -18,7 +18,8 @@ public class Main {
             while (fileSc.hasNext()) {
                 String p1 = fileSc.next();
                 String p2 = fileSc.next();
-                edgesU.add(p1); edgesV.add(p2);
+                edgesU.add(p1);
+                edgesV.add(p2);
                 if (linearSearch(p1) == -1) places.add(p1);
                 if (linearSearch(p2) == -1) places.add(p2);
             }
@@ -77,6 +78,7 @@ public class Main {
         System.out.println("\nPlaces (A-Z):");
         for (String s : arr) System.out.println(s);
     }
+
     private static int linearSearch(String name) {
         if (places == null) return -1;
         for (int i = 0; i < places.size(); i++) {
@@ -125,6 +127,20 @@ public class Main {
             }
         }
 
-
-
+        if (!visited[e]) {
+            System.out.println("There is no path between these two places.");
+            return;
+        }
+        CustomList path = new CustomList(places.size());
+        int curr = e;
+        while (curr != -1) {
+            path.add(places.get(curr));
+            curr = parent[curr];
+        }
+        System.out.print("Path: ");
+        for (int i = path.size() - 1; i >= 0; i--) {
+            System.out.print(path.get(i) + (i == 0 ? "" : " -> "));
+        }
+        System.out.println("\nNumber of stops: " + (path.size() - 1));
     }
+}
