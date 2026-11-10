@@ -110,5 +110,21 @@ public class Main {
         boolean[] visited = new boolean[campusGraph.numNodes];
         for (int i = 0; i < parent.length; i++) parent[i] = -1;
 
+        q.enqueue(s);
+        visited[s] = true;
+
+        while (!q.isEmpty()) {
+            int curr = q.dequeue();
+            if (curr == e) break;
+            for (int i = 0; i < campusGraph.numNodes; i++) {
+                if (campusGraph.adjMatrix[curr][i] && !visited[i]) {
+                    visited[i] = true;
+                    parent[i] = curr;
+                    q.enqueue(i);
+                }
+            }
+        }
+
+
 
     }
