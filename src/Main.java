@@ -97,4 +97,18 @@ public class Main {
         int s = linearSearch(start);
         int e = linearSearch(end);
 
-}
+        if (s == -1 || e == -1) {
+            System.out.println("One or both place names are wrong.");
+            return;
+        }
+        if (s == e) {
+            System.out.println("Path: " + places.get(s) + "\nNumber of stops: 0");
+            return;
+        }
+        CustomQueue q = new CustomQueue(places.size());
+        int[] parent = new int[campusGraph.numNodes];
+        boolean[] visited = new boolean[campusGraph.numNodes];
+        for (int i = 0; i < parent.length; i++) parent[i] = -1;
+
+
+    }
