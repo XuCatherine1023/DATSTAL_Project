@@ -65,5 +65,16 @@ public class Main {
 
         String[] arr = new String[places.size()];
         for (int i = 0; i < places.size(); i++) arr[i] = places.get(i);
+        for (int i = 0; i < arr.length - 1; i++) {
+            for (int j = 0; j < arr.length - i - 1; j++) {
+                if (arr[j].compareToIgnoreCase(arr[j + 1]) > 0) {
+                    String temp = arr[j];
+                    arr[j] = arr[j + 1];
+                    arr[j + 1] = temp;
+                }
+            }
+        }
+        System.out.println("\nPlaces (A-Z):");
+        for (String s : arr) System.out.println(s);
     }
 }
