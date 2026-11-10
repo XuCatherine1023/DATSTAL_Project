@@ -11,9 +11,18 @@ public class Main {
         String filename = sc.nextLine();
         try {
             Scanner fileSc = new Scanner(new File(filename));
-            places = new CustomList(10);
+            places = new CustomList(10); // Reset places list on new load
             CustomList edgesU = new CustomList(20);
             CustomList edgesV = new CustomList(20);
+
+            while (fileSc.hasNext()) {
+                String p1 = fileSc.next();
+                String p2 = fileSc.next();
+                edgesU.add(p1); edgesV.add(p2);
+                if (linearSearch(p1) == -1) places.add(p1);
+                if (linearSearch(p2) == -1) places.add(p2);
+            }
+            fileSc.close();
         } catch (FileNotFoundException e) {
             System.out.println("File not found.");
         }
