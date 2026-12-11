@@ -1,26 +1,32 @@
 public class CustomList {
-    private String[] data;
-    private int size;
+    private String[] items;
+    private int count;
 
-    public CustomList(int capacity) {
-        data = new String[capacity];
-        size = 0;
+    public CustomList(int startSize) {
+        items = new String[startSize];
+        count = 0;
     }
 
-    public void add(String item) {
-        if (size == data.length) {
-            String[] temp = new String[data.length * 2];
-            System.arraycopy(data, 0, temp, 0, size);
-            data = temp;
+    public void add(String text) {
+        if (count == items.length) {
+            String[] biggerList = new String[items.length * 2];
+            for (int i = 0; i < count; i++) {
+                biggerList[i] = items[i];
+            }
+            items = biggerList;
         }
-        data[size++] = item;
+        items[count] = text;
+        count++;
     }
 
     public String get(int index) {
-        return data[index];
+        if (index < 0 || index >= count) {
+            return null;
+        }
+        return items[index];
     }
 
     public int size() {
-        return size;
+        return count;
     }
 }
