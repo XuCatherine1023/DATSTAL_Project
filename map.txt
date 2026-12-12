@@ -1,15 +1,69 @@
-LaSalle_Hall(LS) Br_ConnonHall
-LaSalle_Hall（LS) Don_Enrique_Teresa_YuchengcoHall(Y)
-LaSalle_Hall（LS) HenrySy_Sr_Hall
-Br_ConnonHall Don_Enrique_Teresa_YuchengcoHall(Y)
-Don_Enrique_Teresa_YuchengcoHall(Y) HenrySy_Sr_Hall
-HenrySy_Sr_Hall Saint_JosephHall(SJ)
-HenrySy_Sr_Hall VelascoHall(V)
-Saint_JosephHall(J) VelascoHall(V)
-Saint_JosephHall(J) MiguelHall(M)
-VelascoHall(V) MiguelHall(M)
-VelascoHall(V) GokongweiHall(G)
-MiguelHall(M) GokongweiHall(G)
-MiguelHall(M) Enrique_Razon_Sports_Center(ER)
-GokongweiHall(G) Br_AndrewGonzalezHall(A)
-Br_AndrewGonzalezHall(A) Enrique_Razon_Sports_Center(ER)
+St_La_Salle_Hall Br_John_Hall 20 LS_Canteen
+St_La_Salle_Hall Marilen_Gaerlan_Conservatory 35 LS_South_Wing_Walkway
+St_La_Salle_Hall Br_Connon_Hall 30 LS_Canteen>Br._Connon_Ground_Floor_Walkway
+St_La_Salle_Hall Yuchengco_Hall 85 LS_North_Wing_Walkway>Central_Plaza>Yuchengco_Ground_Floor_Walkway
+St_La_Salle_Hall Henry_Sy_Sr_Hall 85 Gate_1_(South_Gate)_/_LS_Ground_Floor_Walkway>CADS_(Cory_Aquino_Democratic_Space)
+St_La_Salle_Hall St_Joseph_Hall 85 Central_Plaza
+St_La_Salle_Hall Velasco_Hall 260 Gate_1_(South_Gate)>Taft_Avenue>Past_Gate_2_(North_Gate)>Gate_3_(Velasco_Gate)
+St_La_Salle_Hall St_Miguel_Hall 145 CADS_(Cory_Aquino_Democratic_Space)>Central_Plaza>St._Miguel_Ground_Floor_Walkway
+St_La_Salle_Hall St_Mutien_Marie_Hall 220 Central_Plaza>SJ_Walkway>North_Walkway>Mutien_Marie_Ground_Floor_Walkway
+St_La_Salle_Hall Gokongwei_Hall 375 Gate_1_(South_Gate)>Taft_Avenue>Past_Gate_2_(North_Gate)>Past_Gate_3_(Velasco_Hall)>Gate_4A_(Gokongwei_Front_Gate)
+St_La_Salle_Hall Br_Andrew_Gonzalez_Hall 230 CADS_(Cory_Aquino_Democratic_Space)>Velasco_Courtyard>Gate_8_(Agno_Gate)>Fidel_Reyes_St_(Agno)>Gate_5B_(Br._Andrew_Back_Gate)
+St_La_Salle_Hall Science_Tech_Research_Center 245 CADS_(Cory_Aquino_Democratic_Space)>Velasco_Courtyard>Gate_8_(Agno_Gate)>Fidel_Reyes_St_(Agno)>Gate_7_(STRC_Gate)
+St_La_Salle_Hall Enrique_Razon_Sports_Center 305 CADS_(Cory_Aquino_Democratic_Space)>Velasco_Courtyard>Gate_8_(Agno_Gate)>Fidel_Reyes_St_(Agno)>Past_Gate_7_(STRC_Gate)>Gate_6_(Razon_Gate)
+Br_John_Hall Marilen_Gaerlan_Conservatory 40 South_Garden_Walkway
+Br_John_Hall Yuchengco_Hall 240 Past_Gate_1_(South_Gate)>Taft_Avenue>Gate_2_(North_Gate)>Central_Plaza
+Br_John_Hall Henry_Sy_Sr_Hall 210 Past_Gate_1_(South_Gate)>Taft_Avenue>Gate_2_(North_Gate)
+Br_John_Hall St_Joseph_Hall 265 Past_Gate_1_(South_Gate)>Taft_Avenue>Gate_2_(North_Gate)>Central_Plaza
+Br_John_Hall Velasco_Hall 320 Past_Gate_1_(South_Gate)>Taft_Avenue>Past_Gate_2_(North_Gate)>Gate_3_(Velasco_Gate)
+Br_John_Hall Gokongwei_Hall 435 Past_Gate_1_(South_Gate)>Taft_Avenue>Past_Gate_2_(North_Gate)>Past_Gate_3_(Velasco_Hall)>Gate_4A_(Gokongwei_Front_Gate)
+Br_John_Hall Br_Andrew_Gonzalez_Hall 510 Past_Gate_1_(South_Gate)>Taft_Avenue>Past_Gate_2_(North_Gate)>Past_Gate_3_(Velasco_Hall)>Past_Gate_4A_(Gokongwei_Hall)>Castro_Street>Gate_5A_(Br._Andrew_Front_Gate)
+Marilen_Gaerlan_Conservatory Br_Connon_Hall 45 South_Garden_Walkway>Br._Connon_Ground_Floor_Walkway
+Br_Connon_Hall Yuchengco_Hall 30 Br._Connon_Ground_Floor_Walkway>Yuchengco_Ground_Floor_Walkway
+Yuchengco_Hall Henry_Sy_Sr_Hall 65 Yuchengco_Ground_Floor_Walkway>Central_Plaza>CADS_(Cory_Aquino_Democratic_Space)
+Yuchengco_Hall St_Joseph_Hall 55 Yuchengco_Ground_Floor_Walkway>Central_Plaza>SJ_Walkway
+Yuchengco_Hall Br_Bloemen_Hall 85 Yuchengco_Ground_Floor_Walkway>Central_Plaza>SJ_Walkway>Bloemen_Walkway
+Yuchengco_Hall Velasco_Hall 125 Yuchengco_Ground_Floor_Walkway>Central_Plaza>Velasco_Covered_Walkway
+Yuchengco_Hall St_Miguel_Hall 135 Yuchengco_Ground_Floor_Walkway>Central_Plaza>SJ_Walkway>Central_Courtyard>St._Miguel_Ground_Floor_Walkway
+Yuchengco_Hall Gokongwei_Hall 315 Central_Plaza>Gate_2_(North_Gate)>Taft_Avenue>Past_Gate_3_(Velasco_Hall)>Gate_4A_(Gokongwei_Front_Gate)
+Yuchengco_Hall Br_Andrew_Gonzalez_Hall 200 Yuchengco_Ground_Floor_Walkway>Central_Plaza>CADS_(Cory_Aquino_Democratic_Space)>Velasco_Courtyard>Gate_8_(Agno_Gate)>Fidel_Reyes_St_(Agno)>Gate_5B_(Br._Andrew_Back_Gate)
+Yuchengco_Hall Science_Tech_Research_Center 215 Yuchengco_Ground_Floor_Walkway>Central_Plaza>CADS_(Cory_Aquino_Democratic_Space)>Velasco_Courtyard>Gate_8_(Agno_Gate)>Fidel_Reyes_St_(Agno)>Gate_7_(STRC_Gate)
+Yuchengco_Hall Enrique_Razon_Sports_Center 275 Yuchengco_Ground_Floor_Walkway>Central_Plaza>CADS_(Cory_Aquino_Democratic_Space)>Velasco_Courtyard>Gate_8_(Agno_Gate)>Fidel_Reyes_St_(Agno)>Past_Gate_7_(STRC_Gate)>Gate_6_(Razon_Gate)
+Henry_Sy_Sr_Hall St_Joseph_Hall 75 CADS_(Cory_Aquino_Democratic_Space)>Central_Plaza>SJ_Walkway
+Henry_Sy_Sr_Hall Br_Bloemen_Hall 105 CADS_(Cory_Aquino_Democratic_Space)>Central_Plaza>Bloemen_Walkway
+Henry_Sy_Sr_Hall Velasco_Hall 145 CADS_(Cory_Aquino_Democratic_Space)>Velasco_Covered_Walkway
+Henry_Sy_Sr_Hall St_Miguel_Hall 130 CADS_(Cory_Aquino_Democratic_Space)>Velasco_Courtyard>St._Miguel_Ground_Floor_Walkway
+Henry_Sy_Sr_Hall Gokongwei_Hall 260 Gate_2_(North_Gate)>Taft_Avenue>Past_Gate_3_(Velasco_Hall)>Gate_4A_(Gokongwei_Front_Gate)
+Henry_Sy_Sr_Hall Br_Andrew_Gonzalez_Hall 185 CADS_(Cory_Aquino_Democratic_Space)>Velasco_Courtyard>Gate_8_(Agno_Gate)>Fidel_Reyes_St_(Agno)>Gate_5B_(Br._Andrew_Back_Gate)
+Henry_Sy_Sr_Hall Science_Tech_Research_Center 200 CADS_(Cory_Aquino_Democratic_Space)>Velasco_Courtyard>Gate_8_(Agno_Gate)>Fidel_Reyes_St_(Agno)>Gate_7_(STRC_Gate)
+Henry_Sy_Sr_Hall Enrique_Razon_Sports_Center 260 CADS_(Cory_Aquino_Democratic_Space)>Velasco_Courtyard>Gate_8_(Agno_Gate)>Fidel_Reyes_St_(Agno)>Past_Gate_7_(STRC_Gate)>Gate_6_(Razon_Gate)
+St_Joseph_Hall Faculty_Center 35 Faculty_Center_Walkway_(Back_of_SJ)
+St_Joseph_Hall Br_William_Hall 55 Faculty_Center_Walkway_(Back_of_SJ)>Br._William_Ground_Floor_Walkway
+St_Joseph_Hall Br_Bloemen_Hall 45 SJ_Walkway>Bloemen_Walkway
+St_Joseph_Hall St_Miguel_Hall 95 SJ_Walkway>Central_Courtyard>St._Miguel_Ground_Floor_Walkway
+St_Joseph_Hall Gokongwei_Hall 105 SJ_Walkway>Central_Courtyard>Gate_8_(Agno_Gate)>Fidel_Reyes_St_(Agno)>Gate_4B_(Gokongwei_Back_Gate)
+St_Joseph_Hall Br_Andrew_Gonzalez_Hall 160 SJ_Walkway>Central_Courtyard>Gate_8_(Agno_Gate)>Fidel_Reyes_St_(Agno)>Gate_5B_(Br._Andrew_Back_Gate)
+St_Joseph_Hall Science_Tech_Research_Center 175 SJ_Walkway>Central_Courtyard>Gate_8_(Agno_Gate)>Fidel_Reyes_St_(Agno)>Gate_7_(STRC_Gate)
+St_Joseph_Hall Enrique_Razon_Sports_Center 235 SJ_Walkway>Central_Courtyard>Gate_8_(Agno_Gate)>Fidel_Reyes_St_(Agno)>Past_Gate_7_(STRC_Gate)>Gate_6_(Razon_Gate)
+Faculty_Center Br_William_Hall 35 Faculty_Center_Walkway_(Back_of_SJ)>Br._William_Ground_Floor_Walkway
+Br_Bloemen_Hall Velasco_Hall 55 Central_Courtyard_Walkway
+Br_Bloemen_Hall St_Miguel_Hall 65 Central_Courtyard>St._Miguel_Ground_Floor_Walkway
+Br_Bloemen_Hall Br_Andrew_Gonzalez_Hall 145 Central_Courtyard>Gate_8_(Agno_Gate)>Fidel_Reyes_St_(Agno)>Gate_5B_(Br._Andrew_Back_Gate)
+Br_Bloemen_Hall Science_Tech_Research_Center 160 Central_Courtyard>Gate_8_(Agno_Gate)>Fidel_Reyes_St_(Agno)>Gate_7_(STRC_Gate)
+Br_Bloemen_Hall Enrique_Razon_Sports_Center 220 Central_Courtyard>Gate_8_(Agno_Gate)>Fidel_Reyes_St_(Agno)>Past_Gate_7_(STRC_Gate)>Gate_6_(Razon_Gate)
+Velasco_Hall St_Miguel_Hall 105 Velasco_Courtyard>St._Miguel_Ground_Floor_Walkway
+Velasco_Hall Gokongwei_Hall 115 Gate_3_(Velasco_Gate)>Taft_Avenue>Gate_4A_(Gokongwei_Front_Gate)
+Velasco_Hall Br_Andrew_Gonzalez_Hall 190 Gate_3_(Velasco_Gate)>Taft_Avenue>Past_Gate_4A_(Gokongwei_Hall)>Taft_Avenue>Castro_Street>Gate_5A_(Br._Andrew_Front_Gate)
+Velasco_Hall Science_Tech_Research_Center 145 Velasco_Courtyard>Gate_8_(Agno_Gate)>Fidel_Reyes_St_(Agno)>Gate_7_(STRC_Gate)
+Velasco_Hall Enrique_Razon_Sports_Center 205 Velasco_Courtyard>Gate_8_(Agno_Gate)>Fidel_Reyes_St_(Agno)>Past_Gate_7_(STRC_Gate)>Gate_6_(Razon_Gate)
+St_Miguel_Hall St_Mutien_Marie_Hall 45 St._Miguel_Ground_Floor_Walkway>Mutien_Marie_Ground_Floor_Walkway
+St_Miguel_Hall Gokongwei_Hall 15 St._Miguel_2nd_Floor>Miguel-Gokongwei_2nd_Floor_Bridge>Gokongwei_2nd_Floor
+St_Miguel_Hall Br_Andrew_Gonzalez_Hall 100 St._Miguel_Ground_Floor_Walkway>Gate_8_(Agno_Gate)>Fidel_Reyes_St_(Agno)>Gate_5B_(Br._Andrew_Back_Gate)
+St_Miguel_Hall Science_Tech_Research_Center 100 St._Miguel_Ground_Floor_Walkway>Gate_8_(Agno_Gate)>Fidel_Reyes_St_(Agno)>Gate_7_(STRC_Gate)
+St_Miguel_Hall Enrique_Razon_Sports_Center 160 St._Miguel_Ground_Floor_Walkway>Gate_8_(Agno_Gate)>Fidel_Reyes_St_(Agno)>Past_Gate_7_(STRC_Gate)>Gate_6_(Razon_Gate)
+Science_Tech_Research_Center Enrique_Razon_Sports_Center 75 Gate_7_(STRC_Gate)>Fidel_Reyes_St_(Agno)>Gate_6_(Razon_Gate)
+Science_Tech_Research_Center Gokongwei_Hall 80 Gate_7_(STRC_Gate)>Fidel_Reyes_St_(Agno)>Past_Gate_8_(Agno_Gate)>Gate_4B_(Gokongwei_Back_Gate)
+Science_Tech_Research_Center Br_Andrew_Gonzalez_Hall 40 Gate_7_(STRC_Gate)>Fidel_Reyes_St_(Agno)>Gate_5B_(Br._Andrew_Back_Gate)
+Gokongwei_Hall Enrique_Razon_Sports_Center 140 Gate_4B_(Gokongwei_Back_Gate)>Fidel_Reyes_St_(Agno)>Past_Gate_8_(Agno_Gate)>Past_Gate_7_(STRC_Gate)>Gate_6_(Razon_Gate)
+Gokongwei_Hall Br_Andrew_Gonzalez_Hall 85 Gate_4A_(Gokongwei_Front_Gate)>Taft_Avenue>Castro_Street>Gate_5A_(Br._Andrew_Front_Gate)
+Enrique_Razon_Sports_Center Br_Andrew_Gonzalez_Hall 95 Gate_6_(Razon_Gate)>Fidel_Reyes_St_(Agno)>Past_Gate_7_(STRC_Gate)>Gate_5B_(Br._Andrew_Back_Gate)
