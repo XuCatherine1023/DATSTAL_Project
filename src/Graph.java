@@ -1,14 +1,30 @@
 public class Graph {
-    public boolean[][] adjMatrix;
-    public int numNodes;
+    public int[][] distances;
+    public int buildingCount;
 
-    public Graph(int numNodes) {
-        this.numNodes = numNodes;
-        adjMatrix = new boolean[numNodes][numNodes];
+    public Graph(int buildingCount) {
+        this.buildingCount = buildingCount;
+        distances = new int[buildingCount][buildingCount];
     }
 
-    public void addEdge(int u, int v) {
-        adjMatrix[u][v] = true;
-        adjMatrix[v][u] = true;
+    public void addRoad(int first, int second, int meters) {
+        if (first < 0 || second < 0 || first >= buildingCount
+                || second >= buildingCount || first == second) {
+            return;
+        }
+
+        if (distances[first][second] == 0
+                || meters < distances[first][second]) {
+            distances[first][second] = meters;
+            distances[second][first] = meters;
+        }
+    }
+
+    public boolean hasRoad(int first, int second) {
+        return distances[first][second] > 0;
+    }
+
+    public int getDistance(int first, int second) {
+        return distances[first][second];
     }
 }
