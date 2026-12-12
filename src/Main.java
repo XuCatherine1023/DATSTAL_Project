@@ -168,7 +168,7 @@ public class Main {
         return -1;
     }
 
-    // asks user for start and end buildings then runs pathfinding
+    // asks user for start and end buildings then runs BFS and Dijkstra
     private static void findPath(Scanner input) {
         if (campusGraph == null || buildingList == null
                 || buildingList.size() == 0) {
@@ -197,7 +197,10 @@ public class Main {
             return;
         }
 
-        runBFS(start, end);
+        boolean found = runBFS(start, end);
+        if (found) {
+            runDijkstra(start, end);
+        }
     }
 
     // BFS to find the route with the fewest building stops
@@ -245,6 +248,78 @@ public class Main {
         }
 
         System.out.println("\n--- Fewest Building Stops Route (BFS) ---");
+        printRouteSummary(reversePath, length);
+        return true;
+    }
+
+    // Dijkstra algorithm to find the shortest distance in meters
+    private static void runDijkstra(int start, int end) {
+        int total = campusGraph.buildingCount;
+        int[] shortestMeters = new int[total];
+        boolean[] visited = new boolean[total];
+        int[] parentBuilding = new int[total];
+        int maxDistance = 999999999;
+
+        for (int i = 0; i < total; i++) {
+            shortestMeters[i] = maxDistance;
+            visited[i] = false;
+            parentBuilding[i] = -1;
+        }
+
+        shortestMeters[start] = 0;
+
+        // pick the closest unvisited building each round
+        for (int round = 0; round < total - 1; round++) {
+            int closest = -1;
+            int minMeters = maxDistance;
+
+            for (int i = 0; i < total; i++) {
+                if (!visited[i] && shortestMeters[i] < minMeters) {
+                    minMeters = shortestMeters[i];
+                    closest = i;
+                }
+            }
+
+            if (closest == -1) {
+                break;
+            }
+
+            visited[closest] = true;
+
+            // check neighbors and update shorter paths
+            for (int next = 0; next < total; next++) {
+                int roadMeters = campusGraph.getDistance(closest, next);
+                if (!visited[next] && roadMeters > 0) {
+                    int newMeters = shortestMeters[closest] + roadMeters;
+                    if (newMeters < shortestMeters[next]) {
+                        shortestMeters[next] = newMeters;
+                        parentBuilding[next] = closest;
+                    }
+                }
+            }
+        }
+
+        if (shortestMeters[end] == maxDistance) {
+            return;
+        }
+
+        // backtrack from destination to start
+        int[] reversePath = new int[total];
+        int length = 0;
+        int step = end;
+
+        while (step != -1) {
+            reversePath[length] = step;
+            length++;
+            step = parentBuilding[step];
+        }
+
+        System.out.println("\n--- Shortest Distance Route (Dijkstra) ---");
+        printRouteSummary(reversePath, length);
+    }
+
+    // prints stops, full walkway directions, and distance per leg
+    private static void printRouteSummary(int[] reversePath, int length) {
         System.out.print("Building Stops: ");
         for (int i = length - 1; i >= 0; i--) {
             System.out.print(buildingList.get(reversePath[i]));
@@ -252,7 +327,43 @@ public class Main {
                 System.out.print(" -> ");
             }
         }
-        System.out.println("\nNumber of building stops: " + (length - 1));
-        return true;
+        System.out.println();
+
+        System.out.print("Full Directions: "
+                + buildingList.get(reversePath[length - 1]));
+        for (int i = length - 1; i > 0; i--) {
+            int from = reversePath[i];
+            int to = reversePath[i - 1];
+            String rawRoute = campusGraph.getRoute(from, to);
+            String arrowRoute = formatArrows(rawRoute);
+            System.out.print(" -> " + arrowRoute + " -> "
+                    + buildingList.get(to));
+        }
+        System.out.println();
+
+        int totalMeters = 0;
+        System.out.println("Segment Breakdown:");
+        for (int i = length - 1; i > 0; i--) {
+            int from = reversePath[i];
+            int to = reversePath[i - 1];
+            int legMeters = campusGraph.getDistance(from, to);
+            double legKm = legMeters / 1000.0;
+            String arrowRoute = formatArrows(campusGraph.getRoute(from, to));
+            totalMeters = totalMeters + legMeters;
+            System.out.println("  " + buildingList.get(from) + " -> "
+                    + arrowRoute + " -> " + buildingList.get(to)
+                    + " (" + legMeters + " m / "
+                    + String.format("%.3f", legKm) + " km)");
+        }
+
+        double totalKm = totalMeters / 1000.0;
+        System.out.println("Number of building stops: " + (length - 1));
+        System.out.println("Total distance: " + totalMeters + " meters ("
+                + String.format("%.3f", totalKm) + " km)");
+    }
+
+    // makes route text easier to read by replacing > and _
+    private static String formatArrows(String rawRoute) {
+        return rawRoute.replace(">", " -> ").replace("_", " ");
     }
 }
