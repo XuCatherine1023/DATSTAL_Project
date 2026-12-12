@@ -23,9 +23,9 @@ public class Main {
             if (choice.equals("1")) {
                 loadMapFile(input);
             } else if (choice.equals("2")) {
-                sortAndPrintPlaces();
+                showBuildingsAtoZ();
             } else if (choice.equals("3")) {
-                findPathMenu(input);
+                findPath(input);
             } else if (choice.equals("4")) {
                 System.out.println("Goodbye!");
                 break;
@@ -120,6 +120,40 @@ public class Main {
         }
     }
 
+    // copies building names to an array, sorts them, and prints A-Z
+    private static void showBuildingsAtoZ() {
+        if (buildingList == null || buildingList.size() == 0) {
+            System.out.println("Please load the map file first.");
+            return;
+        }
+
+        String[] sortedNames = new String[buildingList.size()];
+        for (int i = 0; i < buildingList.size(); i++) {
+            sortedNames[i] = buildingList.get(i);
+        }
+
+        bubbleSortBuildings(sortedNames);
+
+        System.out.println("\nAll Campus Buildings (A-to-Z):");
+        for (int i = 0; i < sortedNames.length; i++) {
+            System.out.println((i + 1) + ". " + sortedNames[i]);
+        }
+    }
+
+    // simple bubble sort ignoring uppercase/lowercase
+    private static void bubbleSortBuildings(String[] names) {
+        int total = names.length;
+        for (int pass = 0; pass < total - 1; pass++) {
+            for (int i = 0; i < total - pass - 1; i++) {
+                if (names[i].compareToIgnoreCase(names[i + 1]) > 0) {
+                    String swapName = names[i];
+                    names[i] = names[i + 1];
+                    names[i + 1] = swapName;
+                }
+            }
+        }
+    }
+
     // linear search for building name, replaces spaces with underscores
     private static int findBuildingIndex(CustomList list, String target) {
         if (list == null || target == null) {
@@ -134,90 +168,91 @@ public class Main {
         return -1;
     }
 
-    private static void sortAndPrintPlaces() {
-        if (buildingList == null || buildingList.size() == 0) {
-            System.out.println("Load map first.");
+    // asks user for start and end buildings then runs pathfinding
+    private static void findPath(Scanner input) {
+        if (campusGraph == null || buildingList == null
+                || buildingList.size() == 0) {
+            System.out.println("Please load the map file first.");
             return;
         }
 
-        String[] arr = new String[buildingList.size()];
-        for (int i = 0; i < buildingList.size(); i++) {
-            arr[i] = buildingList.get(i);
+        System.out.print("Enter starting building: ");
+        String startName = input.nextLine().trim();
+        System.out.print("Enter destination building: ");
+        String endName = input.nextLine().trim();
+
+        int start = findBuildingIndex(buildingList, startName);
+        int end = findBuildingIndex(buildingList, endName);
+
+        if (start == -1 || end == -1) {
+            System.out.println("Error: One or both building names are wrong.");
+            return;
         }
-        for (int i = 0; i < arr.length - 1; i++) {
-            for (int j = 0; j < arr.length - i - 1; j++) {
-                if (arr[j].compareToIgnoreCase(arr[j + 1]) > 0) {
-                    String temp = arr[j];
-                    arr[j] = arr[j + 1];
-                    arr[j + 1] = temp;
-                }
-            }
+
+        // handle case where start and destination are the same
+        if (start == end) {
+            System.out.println("\nBuilding Route: " + buildingList.get(start));
+            System.out.println("Number of building stops: 0");
+            System.out.println("Total distance: 0 meters (0.000 km)");
+            return;
         }
-        System.out.println("\nPlaces (A-Z):");
-        for (String s : arr) {
-            System.out.println(s);
-        }
+
+        runBFS(start, end);
     }
 
-    private static void findPathMenu(Scanner sc) {
-        if (campusGraph == null) {
-            System.out.println("Please load the map first.");
-            return;
-        }
-        System.out.print("Start place: ");
-        String start = sc.nextLine();
-        System.out.print("Destination: ");
-        String end = sc.nextLine();
-        int s = findBuildingIndex(buildingList, start);
-        int e = findBuildingIndex(buildingList, end);
+    // BFS to find the route with the fewest building stops
+    private static boolean runBFS(int start, int end) {
+        int total = campusGraph.buildingCount;
+        CustomQueue buildingQueue = new CustomQueue(total);
+        boolean[] visited = new boolean[total];
+        int[] parentBuilding = new int[total];
 
-        if (s == -1 || e == -1) {
-            System.out.println("One or both place names are wrong.");
-            return;
-        }
-        if (s == e) {
-            System.out.println("Path: " + buildingList.get(s)
-                    + "\nNumber of stops: 0");
-            return;
-        }
-        CustomQueue q = new CustomQueue(buildingList.size());
-        int[] parent = new int[campusGraph.buildingCount];
-        boolean[] visited = new boolean[campusGraph.buildingCount];
-        for (int i = 0; i < parent.length; i++) {
-            parent[i] = -1;
+        for (int i = 0; i < total; i++) {
+            parentBuilding[i] = -1;
         }
 
-        q.enqueue(s);
-        visited[s] = true;
+        buildingQueue.enqueue(start);
+        visited[start] = true;
 
-        while (!q.isEmpty()) {
-            int curr = q.dequeue();
-            if (curr == e) {
+        while (!buildingQueue.isEmpty()) {
+            int current = buildingQueue.dequeue();
+            if (current == end) {
                 break;
             }
-            for (int i = 0; i < campusGraph.buildingCount; i++) {
-                if (campusGraph.hasRoad(curr, i) && !visited[i]) {
-                    visited[i] = true;
-                    parent[i] = curr;
-                    q.enqueue(i);
+            for (int next = 0; next < total; next++) {
+                if (campusGraph.hasRoad(current, next) && !visited[next]) {
+                    visited[next] = true;
+                    parentBuilding[next] = current;
+                    buildingQueue.enqueue(next);
                 }
             }
         }
 
-        if (!visited[e]) {
-            System.out.println("There is no path between these two places.");
-            return;
+        if (!visited[end]) {
+            System.out.println("Error: There is no path between these places.");
+            return false;
         }
-        CustomList path = new CustomList(buildingList.size());
-        int curr = e;
-        while (curr != -1) {
-            path.add(buildingList.get(curr));
-            curr = parent[curr];
+
+        // backtrack from destination to start
+        int[] reversePath = new int[total];
+        int length = 0;
+        int step = end;
+
+        while (step != -1) {
+            reversePath[length] = step;
+            length++;
+            step = parentBuilding[step];
         }
-        System.out.print("Path: ");
-        for (int i = path.size() - 1; i >= 0; i--) {
-            System.out.print(path.get(i) + (i == 0 ? "" : " -> "));
+
+        System.out.println("\n--- Fewest Building Stops Route (BFS) ---");
+        System.out.print("Building Stops: ");
+        for (int i = length - 1; i >= 0; i--) {
+            System.out.print(buildingList.get(reversePath[i]));
+            if (i > 0) {
+                System.out.print(" -> ");
+            }
         }
-        System.out.println("\nNumber of stops: " + (path.size() - 1));
+        System.out.println("\nNumber of building stops: " + (length - 1));
+        return true;
     }
 }
